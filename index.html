@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Lyrics Generator · 示範</title>
+    <meta name="description" content="AI 歌詞生成示範：四首預先寫好的示範歌，可看完整的生成、批評、評分、重寫與 Chorus Hook 流程。" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <span class="kicker">AI Lyrics · Prepared Demo</span>
+          <span class="mark">AI Lyrics <em>Generator</em></span>
+        </div>
+        <div class="spacer"></div>
+        <div class="mode-badge" id="modeBadge" title="目前模式">
+          <span class="dot warn" id="statusDot"></span>
+          <span id="modeText">示範回放（預先寫好）</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="left">
+          <span class="eyebrow">V3 Workflow · Prepared Demo</span>
+          <h1>把一個想法，<br />寫成一首歌<span class="soft">。</span></h1>
+          <p class="lede">主題、情緒、曲風 — 看一首歌如何被寫出來、批評、評分、再重寫。這裡是四首預先寫好的示範：海邊、愛情、旅行與福音。</p>
+        </div>
+        <div class="flow" aria-label="V3 工作流步驟">
+          <span class="step"><i>1</i> 生成</span><span class="arr">→</span>
+          <span class="step"><i>2</i> 批評</span><span class="arr">→</span>
+          <span class="step"><i>3</i> 評分</span><span class="arr">→</span>
+          <span class="step"><i>4</i> 重寫</span><span class="arr">→</span>
+          <span class="step"><i>5</i> Hooks</span>
+        </div>
+      </section>
+
+      <main class="main">
+        <div class="col">
+          <section class="card" aria-label="歌曲設定">
+            <h2><span class="no">01</span> 歌曲設定</h2>
+            <p class="sub">Song Brief — 描述你想寫的歌</p>
+            <div class="grid">
+              <div class="field"><label for="song_topic">主題</label><input id="song_topic" placeholder="例：夜的尾班車" maxlength="120" /></div>
+              <div class="field"><label for="emotion">情緒</label><input id="emotion" placeholder="例：lonely but calm" maxlength="60" /></div>
+              <div class="field"><label for="genre">曲風</label><input id="genre" placeholder="例：indie folk" maxlength="60" /></div>
+              <div class="field">
+                <label for="language">語言</label>
+                <select id="language">
+                  <option value="中文">中文</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+              <div class="field full"><label for="reference_style">參考風格（可留空）</label><input id="reference_style" placeholder="例：warm vocal tone" maxlength="200" /></div>
+            </div>
+          </section>
+
+          <section class="card" aria-label="工作流設定">
+            <h2><span class="no">02</span> V3 工作流</h2>
+            <p class="sub">品質閘門與輸出偏好</p>
+            <div class="grid">
+              <div class="field">
+                <label for="song_structure">歌曲結構</label>
+                <select id="song_structure">
+                  <option value="">預設（Verse/Pre-Chorus/Chorus…）</option>
+                  <option value="Verse 1 / Chorus / Verse 2 / Chorus / Bridge / Final Chorus">精簡結構</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rhyme_level">押韻程度</label>
+                <select id="rhyme_level">
+                  <option value="natural">自然</option>
+                  <option value="strict">嚴格</option>
+                  <option value="loose">寬鬆</option>
+                  <option value="none">不要求</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quality_threshold">品質門檻</label>
+                <select id="quality_threshold">
+                  <option value="60">60</option>
+                  <option value="70" selected>70</option>
+                  <option value="80">80</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="output_mode">輸出模式</label>
+                <select id="output_mode">
+                  <option value="full">完整</option>
+                  <option value="concise">簡潔</option>
+                </select>
+              </div>
+            </div>
+            <div class="toggles">
+              <label class="toggle on"><input type="checkbox" id="critic_enabled" checked /> 批評＋評分</label>
+              <label class="toggle on"><input type="checkbox" id="auto_rewrite_enabled" checked /> 自動重寫</label>
+              <label class="toggle on"><input type="checkbox" id="chorus_hook_required" checked /> Chorus Hook</label>
+            </div>
+            <div class="actions">
+              <button class="primary" id="btnGenerate">生成完整歌詞</button>
+              <button id="btnQuick">快速生成</button>
+              <button class="ghost" id="btnCritic">批評＋評分</button>
+              <label class="inline">重寫方向
+                <select id="rewrite_mode">
+                  <option value="rewrite">一般重寫</option>
+                  <option value="poetic">更詩意</option>
+                  <option value="commercial">更商業化</option>
+                  <option value="stronger_chorus">強化副歌</option>
+                  <option value="simplify">簡化</option>
+                  <option value="translate_english">翻成英文</option>
+                  <option value="bilingual">中英混寫</option>
+                </select>
+              </label>
+              <button class="ghost" id="btnRewrite">重寫目前歌詞</button>
+              <button class="ghost" id="btnHooks">5 個 Chorus Hooks</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card" aria-label="輸出">
+            <h2><span class="no">03</span> 輸出</h2>
+            <p class="sub">Studio Monitor — 示範結果</p>
+            <div class="monitor">
+              <div class="bar">
+                <span class="dots"><span></span><span></span><span></span></span>
+                <span class="title">OUTPUT</span>
+                <span class="spacer"></span>
+              </div>
+              <pre id="output" aria-live="polite">填好歌曲設定後，點「生成完整歌詞」開始。</pre>
+            </div>
+            <p class="status-line" id="statusLine" aria-live="polite"></p>
+            <div class="actions">
+              <button class="ghost" id="btnSave">存為版本</button>
+              <button class="ghost" id="btnExport">匯出 TXT</button>
+            </div>
+          </section>
+
+          <section class="card" aria-label="版本歷史與 A/B 比較">
+            <h2><span class="no">04</span> 版本與 A/B 比較</h2>
+            <p class="sub">本次工作階段的版本歷史</p>
+            <div class="vrow">
+              <select id="versionList" aria-label="版本列表"></select>
+              <button id="btnLoad">載入版本</button>
+            </div>
+            <div class="vrow">
+              <select id="compareA" aria-label="比較版本 A"></select>
+              <span class="vs">vs</span>
+              <select id="compareB" aria-label="比較版本 B"></select>
+              <button id="btnCompare">A/B 比較</button>
+            </div>
+            <pre id="compareReport" class="compare-box" aria-live="polite">先存兩個版本，再選取 A 與 B 進行比較。</pre>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <div><span class="tag">Prepared Demo</span> 四首示範歌詞由 AI 人機協作寫成，預先寫好、不是即時生成，僅供展示，不構成商業承諾。</div>
+        <div>示範內容 · 預先寫好，非即時生成 · 不收集個人資料</div>
+      </footer>
+    </div>
+
+    <script src="samples.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
