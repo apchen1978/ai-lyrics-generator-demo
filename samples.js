@@ -274,6 +274,266 @@ const SAMPLES = [
       "你說我在，你不用逃",
     ],
   },
+  {
+    id: "insomnia",
+    keywords: ["失眠", "深夜", "凌晨", "睡不著", "熬夜", "窗外", "手機", "藍光", "城市", "夜深"],
+    topic: "失眠的深夜",
+    title: "三點十分的藍光",
+    sections: {
+      verse1: [
+        "天花板印著路燈的微亮",
+        "冰箱在客廳低聲地響",
+        "翻了三次身還是對著窗",
+        "腦袋卻還在算白天的帳",
+      ],
+      pre: ["樓下超商的門開了又關", "鬧鐘離天亮只剩一小段"],
+      chorus: [
+        "三點十分的藍光，照在臉上",
+        "滑過誰的動態，在螢幕裡亂逛",
+        "心卻還在外頭的街口閒晃",
+        "整座城市還醒著，只有我在逞強",
+      ],
+      verse2: [
+        "床頭那杯開水早就涼透",
+        "我坐起身，喝了安靜的一口",
+        "對面巷子還有一盞燈在五樓",
+        "原來還沒睡的，不止我這頭",
+      ],
+      bridge: ["把手機翻面，放回床頭櫃旁邊", "就算什麼都沒想完，也會迎來明天"],
+      finalChorus: [
+        "三點十分的藍光，暗在桌上",
+        "窗外的車聲慢慢變得空曠",
+        "明天煩的事就留給天亮",
+        "今晚先放過自己，別再逞強",
+      ],
+    },
+    rewrite: {
+      chorus: [
+        "三點十分的藍光，照在臉上",
+        "滑過誰的動態，在螢幕裡亂逛",
+        "指尖停在草稿，沒寄出的那行",
+        "整座城市還醒著，我先不再逞強",
+      ],
+      bridge: ["把手機翻面，推到枕頭另一邊", "聽著冷氣慢慢轉，等天色泛白一點"],
+    },
+    critic: {
+      score: 79,
+      rows: [
+        ["主題貼合", "16 / 20", "冰箱聲、超商門與藍光把深夜失眠的細節寫得很貼近生活。"],
+        ["意象", "16 / 20", "對面五樓那盞還沒關的燈很有共鳴，讓孤單不那麼刻意。"],
+        ["押韻與節奏", "16 / 20", "主歌一與副歌皆押 -ang，主歌二轉 -ou，念起來順口。"],
+        ["副歌記憶點", "15 / 20", "「三點十分的藍光」有畫面，但第三句突然跳到街口閒晃，與前兩句的室內場景略斷裂。"],
+        ["情感層次", "16 / 20", "橋段第二句「也會迎來明天」偏口號，少了前段的貼身感。"],
+      ],
+      advice: [
+        "副歌第三句回到手機螢幕上的具體動作，畫面會更連貫。",
+        "橋段少講道理，改成一個聽得見或摸得到的室內細節。",
+        "保留第二段對面五樓亮燈的呼應。",
+      ],
+    },
+    hooks: [
+      "三點十分的藍光，照在臉上",
+      "原來還沒睡的，不止我這頭",
+      "指尖停在沒寄出的那行",
+      "今晚先放過自己，別再逞強",
+      "冰箱在客廳低聲地響",
+    ],
+  },
+  {
+    id: "farewell",
+    keywords: ["月台", "再見", "離別", "道別", "列車", "送別", "分別", "揮手", "末班車", "車門"],
+    topic: "月台上的再見",
+    title: "車門關上之前",
+    sections: {
+      verse1: [
+        "廣播催了第二次，腳步還是很慢",
+        "你提著行李箱，笑得有點淡",
+        "我們並肩走到黃線前面一站",
+        "口袋裡準備好的話，突然忘了一半",
+      ],
+      pre: ["進站的風吹得頭髮不太安靜", "有些想說的字，卡在喉嚨講不清"],
+      chorus: [
+        "車門關上之前，我只說了句再見",
+        "把沒說完的話，折進手心裡面",
+        "列車往前開，把你的臉拉遠",
+        "我站在月台上，又在心裡補說一遍",
+      ],
+      verse2: [
+        "車窗映出月台燈，拉成細細一條",
+        "你隔著玻璃指了指手機，嘴角彎著笑",
+        "我點頭說到了傳訊息，路上小心就好",
+        "其實最想問，下次見面還要等多久才到",
+      ],
+      bridge: ["原來真正的道別，不是轉身就走", "是列車不見了，還捨不得放下揮動的手"],
+      finalChorus: [
+        "車門關上之前，我只說了句再見",
+        "把沒說完的話，寄在晚風裡面",
+        "列車往前開，把距離慢慢拉遠",
+        "直到下一次重逢，我再親口說一遍",
+      ],
+    },
+    rewrite: {
+      chorus: [
+        "車門關上之前，我只說了句再見",
+        "把沒說完的話，折進手心裡面",
+        "列車往前開，把你的臉拉遠",
+        "站在月台上，對著背影又補說一遍",
+      ],
+      bridge: ["原來道別不是看著列車開走", "是月台空了，手還停在半空沒收"],
+    },
+    critic: {
+      score: 81,
+      rows: [
+        ["主題貼合", "17 / 20", "黃線、廣播、車門與隔窗示意把月台送別寫得很具體。"],
+        ["意象", "17 / 20", "「到了傳訊息，路上小心就好」是非常真實的台灣日常口氣。"],
+        ["押韻與節奏", "15 / 20", "副歌第四句字數略多，連唱下來換氣較趕。"],
+        ["副歌記憶點", "16 / 20", "「車門關上之前」有時間壓力，自然帶出沒說完的遺憾。"],
+        ["情感層次", "16 / 20", "橋段「揮動的手」略顯書面，收得不夠乾脆。"],
+      ],
+      advice: [
+        "精簡副歌第四句並加上視覺焦點，讓尾音更好停。",
+        "把橋段改成更口語、有定格感的動作。",
+        "維持第二段隔著車窗比手機的克制寫法，不必加重哭戲。",
+      ],
+    },
+    hooks: [
+      "車門關上之前，我只說了句再見",
+      "把沒說完的話，折進手心裡面",
+      "到了傳訊息，路上小心就好",
+      "月台空了，手還停在半空沒收",
+      "對著背影又補說一遍",
+    ],
+  },
+  {
+    id: "homecooking",
+    keywords: ["回家", "想家", "飯菜", "母親", "媽媽", "晚餐", "廚房", "飯桌", "家鄉", "家裡"],
+    topic: "家裡的飯菜香",
+    title: "巷口的菜香",
+    sections: {
+      verse1: [
+        "公車過了最後一站，走進熟悉的小巷",
+        "三樓陽台還亮著那盞偏黃的光",
+        "才剛轉進樓梯間，先聞到鍋裡熬著湯",
+        "那是外頭任何館子，都炒不出的香",
+      ],
+      pre: ["媽媽在廚房問我，最近睡得夠不夠", "嘴上嫌我太晚說，卻早把碗筷擺在右手"],
+      chorus: [
+        "家裡的飯菜香，不必多鹹多甜",
+        "熱騰騰端上桌，就接住一整天",
+        "外頭跑再遠，累到不想多言",
+        "坐回這張飯桌邊，心就安穩一點",
+      ],
+      verse2: [
+        "電視報著晚間新聞，客廳不靜也不吵",
+        "青菜剛起鍋還脆，湯匙敲著碗沿輕輕搖",
+        "她把魚肚夾到我碗裡，催我趁熱吃個飽",
+        "我點頭扒著飯，什麼煩心都先放到明早",
+      ],
+      bridge: ["長大以後才懂，回家的那段路", "不是逃回從前，是給明天留個落腳處"],
+      finalChorus: [
+        "家裡的飯菜香，不必多鹹多甜",
+        "一碗熱湯下肚，就鬆開一整天",
+        "哪怕明天一早，又要搭車走遠",
+        "記得這張飯桌邊，永遠有盞燈在窗前",
+      ],
+    },
+    rewrite: {
+      chorus: [
+        "家裡的飯菜香，不必多鹹多甜",
+        "熱騰騰端上桌，就接住一整天",
+        "外頭跑得再遠，撐到不想再演",
+        "坐回這張飯桌邊，心就安穩一點",
+      ],
+      bridge: ["長大以後才懂，回家的那條路", "推開門聞到菜香，整個人才真正停住"],
+    },
+    critic: {
+      score: 85,
+      rows: [
+        ["主題貼合", "18 / 20", "從樓梯間湯香到飯桌夾菜，溫暖節制、沒有過度煽情。"],
+        ["意象", "18 / 20", "三樓偏黃的燈、擺在右手的碗筷與夾魚肚都很真實。"],
+        ["押韻與節奏", "16 / 20", "各段尾韻整齊（-ang / -ou / -ian / -ao），句子長短均衡。"],
+        ["副歌記憶點", "16 / 20", "「不想多言」偏書面，和前後自然的口語略微脫節。"],
+        ["情感層次", "17 / 20", "橋段「落腳處」稍嫌抽象，若拉回推門聞到菜香會更有感。"],
+      ],
+      advice: [
+        "把副歌第三句換成更貼近日常說話的句子。",
+        "橋段回到推開門的感官細節，不要用抽象名詞收尾。",
+        "保留第二段晚間新聞與夾魚肚的平實溫度。",
+      ],
+    },
+    hooks: [
+      "家裡的飯菜香，不必多鹹多甜",
+      "熱騰騰端上桌，就接住一整天",
+      "外頭跑得再遠，撐到不想再演",
+      "嘴上嫌我太晚說，卻早把碗筷擺在右手",
+      "推開門聞到菜香，整個人才真正停住",
+    ],
+  },
+  {
+    id: "graduation",
+    keywords: ["畢業", "最後一個夏天", "夏天", "教室", "友情", "同學", "青春", "黑板", "操場", "各奔東西"],
+    topic: "畢業前的最後一個夏天",
+    title: "白粉筆與最後一個夏天",
+    sections: {
+      verse1: [
+        "吊扇在教室天花板轉著熱風",
+        "操場外傳來蟬鳴一聲接一聲",
+        "課本邊角畫滿無聊的塗鴉與夢",
+        "原來最怕聽見的，是最後一次下課鐘",
+      ],
+      pre: ["黑板上的倒數擦掉了，我們排隊拍合照", "嘴裡說著終於解脫，卻誰都沒先往門口跑"],
+      chorus: [
+        "畢業前的最後一個夏天",
+        "把大家的簽名留在襯衫背面",
+        "明天過後，我們往不同城市那邊",
+        "只希望再見時，還記得今天並肩的笑臉",
+      ],
+      verse2: [
+        "走廊盡頭的飲料機，陪我們撐過多少午後",
+        "我們靠在欄杆邊，把沒考好的卷子折成紙舟",
+        "你說以後忙起來，還是要常約出來碰個頭",
+        "我笑著說一定啊，卻偷偷記下你揮的手",
+      ],
+      bridge: ["青春原來不是書裡寫的大道理", "是一起走過走廊，然後笑著各奔東西"],
+      finalChorus: [
+        "畢業前的最後一個夏天",
+        "把這間教室的光，存進照片裡面",
+        "就算以後我們走在人海兩邊",
+        "想起這個午後，你永遠站在我青春最前面",
+      ],
+    },
+    rewrite: {
+      chorus: [
+        "畢業前的最後一個夏天",
+        "把大家的簽名留在襯衫背面",
+        "明天以後，各自搭上不同的路線",
+        "只希望再見時，還記得今天並肩的笑臉",
+      ],
+      bridge: ["黑板擦過一遍，粉筆灰落回講台裡", "我們把椅子推好，轉身笑著各奔東西"],
+    },
+    critic: {
+      score: 76,
+      rows: [
+        ["主題貼合", "16 / 20", "吊扇、黑板倒數、簽名襯衫與飲料機都緊扣畢業前夕。"],
+        ["意象", "16 / 20", "把考卷折成紙舟、沒人先往門口跑，寫出了不說破的不捨。"],
+        ["押韻與節奏", "15 / 20", "副歌第三句「往不同城市那邊」語氣偏鬆，像為了押韻硬補。"],
+        ["副歌記憶點", "14 / 20", "前兩句好記，但第三句力道掉下來，削弱了整段副歌的推進。"],
+        ["情感層次", "15 / 20", "橋段「青春原來不是大道理」過於常見，容易流於套話。"],
+      ],
+      advice: [
+        "把副歌第三句改成更俐落的動詞句，拿掉鬆散的「那邊」。",
+        "橋段改寫成離開教室前的具體收尾動作。",
+        "第二段對話節奏自然，可以完整保留。",
+      ],
+    },
+    hooks: [
+      "畢業前的最後一個夏天",
+      "把大家的簽名留在襯衫背面",
+      "明天以後，各自搭上不同的路線",
+      "嘴裡說著終於解脫，卻誰都沒先往門口跑",
+      "把椅子推好，轉身笑著各奔東西",
+    ],
+  },
 ];
 
 const SECTION_LABELS = [
@@ -295,10 +555,43 @@ function sampleSections(sample, rewritten) {
   return rewritten ? { ...sample.sections, ...sample.rewrite } : sample.sections;
 }
 
-function findSample(topic, fallbackIndex) {
-  const text = String(topic || "").toLowerCase();
-  const hit = SAMPLES.find((s) => s.keywords.some((k) => text.includes(k.toLowerCase())));
-  return hit || SAMPLES[fallbackIndex % SAMPLES.length];
+function countKeywordHits(text, words, keywords) {
+  let hits = 0;
+  for (const raw of keywords) {
+    const k = raw.toLowerCase();
+    if (/^[a-z]+$/.test(k)) {
+      if (words.includes(k)) hits += 1;
+    } else if (text.includes(k)) {
+      hits += 1;
+    }
+  }
+  return hits;
+}
+
+function pickBestSample(pool, text, fallbackIndex) {
+  const lower = String(text || "").toLowerCase();
+  const words = lower.match(/[a-z]+/g) || [];
+  let best = null;
+  let bestHits = 0;
+  for (const s of pool) {
+    const hits = countKeywordHits(lower, words, s.keywords);
+    if (hits > bestHits) {
+      bestHits = hits;
+      best = s;
+    }
+  }
+  if (best) return { sample: best, matched: true, hits: bestHits };
+  return { sample: pool[fallbackIndex % pool.length], matched: false, hits: 0 };
+}
+
+function formText(topicOrForm) {
+  if (typeof topicOrForm === "string") return topicOrForm;
+  if (!topicOrForm || typeof topicOrForm !== "object") return "";
+  return [topicOrForm.song_topic, topicOrForm.emotion, topicOrForm.genre].filter(Boolean).join(" ");
+}
+
+function findSample(topicOrForm, fallbackIndex) {
+  return pickBestSample(SAMPLES, formText(topicOrForm), fallbackIndex).sample;
 }
 
 /* Identify which prepared song a piece of lyrics came from (so critic/rewrite/hooks stay in step). */
@@ -316,10 +609,14 @@ function inputLanguage(form) {
 }
 
 function findEnglishSample(form, fallbackIndex) {
-  const text = [form.song_topic, form.emotion, form.genre].filter(Boolean).join(" ").toLowerCase();
-  const words = text.match(/[a-z]+/g) || [];
-  return ENGLISH_SAMPLES.find((s) => s.keywords.some((k) => words.includes(k))) ||
-    ENGLISH_SAMPLES[fallbackIndex % ENGLISH_SAMPLES.length];
+  return pickBestSample(ENGLISH_SAMPLES, formText(form), fallbackIndex).sample;
+}
+
+function pickSampleForForm(form, fallbackIndex) {
+  const language = inputLanguage(form);
+  const pool = language === "English" ? ENGLISH_SAMPLES : SAMPLES;
+  const res = pickBestSample(pool, formText(form), fallbackIndex);
+  return { ...res, language };
 }
 
 function englishReplay(op, form, sample) {
@@ -347,8 +644,9 @@ function replayOutput(op, form, currentOutput, counter) {
   const current = identifySample(currentOutput);
   const versionSample = op === "compare" ? identifySample(form.b?.content) || identifySample(form.a?.content) : null;
   const language = op === "compare" ? (versionSample?.id.startsWith("en-") ? "English" : "中文") : inputLanguage(form);
-  const sample = (current && current.id.startsWith("en-") === (language === "English") && (language === "中文" || (op !== "generate" && op !== "quick")) ? current : null) ||
-    (language === "English" ? findEnglishSample(form, counter) : findSample(form.song_topic, counter));
+  const keepCurrent = current && current.id.startsWith("en-") === (language === "English") && op !== "generate" && op !== "quick";
+  const picked = keepCurrent ? { sample: current, matched: true } : pickSampleForForm(form, counter);
+  const sample = picked.sample;
   if (language === "English") return englishReplay(op, form, sample);
 
   if (op === "generate" || op === "quick") {

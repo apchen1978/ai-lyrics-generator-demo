@@ -1,8 +1,8 @@
 # AI Lyrics Generator — prepared demo
 
-A static demonstration of songwriting, critique, scoring, rewriting, hooks and A/B comparison. Four prepared Chinese songs and three original English songs cover the seaside, a quiet crush and a solo journey. The songs and feedback are written in advance and every output is labelled as a prepared demo.
+A static demonstration of songwriting, critique, scoring, rewriting, hooks and A/B comparison. Eight prepared Chinese songs and six original English songs cover the seaside, a quiet crush, a solo journey, gospel, late-night insomnia, platform farewells, home cooking, the last train home and graduation summer. The songs and feedback are written in advance and every output is labelled as a prepared demo.
 
-For the topic, emotion and genre fields, the dominant script selects Chinese or English and updates the language selector when needed. If those fields contain no Chinese or Latin letters, the selected language is used. English keywords select a matching song; unmatched English inputs rotate through the English songs. Existing Chinese selection behavior is retained.
+For the topic, emotion and genre fields, the dominant script selects Chinese or English and updates the language selector when needed. If those fields contain no Chinese or Latin letters, the selected language is used. Songs are selected by highest keyword hit count within the active language (ties follow file order); unmatched inputs rotate through that language's prepared songs and note that the result is the closest prepared demo rather than generated for the topic.
 
 Open `index.html` through any static file server. No server-side component, API key or live-generation call is required for the public demo.
 

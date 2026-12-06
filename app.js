@@ -66,15 +66,23 @@ function replay(op, payload) {
     }
     payload.language = language;
   }
+  const isGen = op === "generate" || op === "quick";
+  const picked = isGen ? pickSampleForForm(payload, state.replays) : null;
   const out = replayOutput(op, payload, $("output").textContent, state.replays);
   if (!out) return false;
-  if (op === "generate" || op === "quick") state.replays += 1;
+  if (isGen) state.replays += 1;
   const english = out.startsWith("[Prepared demo · not live generation]");
   renderMode("replay", english ? "English" : "中文");
   appendOutput(out);
   if (op === "compare") $("compareReport").textContent = out;
   const line = $("statusLine");
-  line.textContent = english ? "This is a prepared demo song, not live generation." : "這是預先寫好的示範內容，不是即時生成。";
+  if (isGen && picked && !picked.matched) {
+    line.textContent = english
+      ? "No keyword matched: showing the closest prepared demo, not generated for your topic."
+      : "未命中關鍵字：這是最接近的示範，非針對你的主題生成。";
+  } else {
+    line.textContent = english ? "This is a prepared demo song, not live generation." : "這是預先寫好的示範內容，不是即時生成。";
+  }
   line.className = "status-line";
   return true;
 }
