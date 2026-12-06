@@ -304,12 +304,52 @@ function findSample(topic, fallbackIndex) {
 /* Identify which prepared song a piece of lyrics came from (so critic/rewrite/hooks stay in step). */
 function identifySample(lyrics) {
   const text = String(lyrics || "");
-  return SAMPLES.find((s) => text.includes(s.title)) || null;
+  return [...SAMPLES, ...ENGLISH_SAMPLES].find((s) => text.includes(s.title)) || null;
+}
+
+function inputLanguage(form) {
+  const text = [form.song_topic, form.emotion, form.genre].filter(Boolean).join(" ");
+  const latin = (text.match(/[A-Za-z]/g) || []).length;
+  const cjk = (text.match(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
+  if (latin || cjk) return latin > cjk ? "English" : "中文";
+  return form.language === "English" ? "English" : "中文";
+}
+
+function findEnglishSample(form, fallbackIndex) {
+  const text = [form.song_topic, form.emotion, form.genre].filter(Boolean).join(" ").toLowerCase();
+  const words = text.match(/[a-z]+/g) || [];
+  return ENGLISH_SAMPLES.find((s) => s.keywords.some((k) => words.includes(k))) ||
+    ENGLISH_SAMPLES[fallbackIndex % ENGLISH_SAMPLES.length];
+}
+
+function englishReplay(op, form, sample) {
+  const banner = "[Prepared demo · not live generation]";
+  const title = `"${sample.title}"`;
+  if (op === "generate") return `${banner}\n\n${title}\n\n${renderSong(sample, sample.sections, false)}`;
+  if (op === "quick") return `${banner}\n\n${title}\n\n[Verse 1]\n${sample.sections.verse1.join("\n")}\n\n[Chorus]\n${sample.sections.chorus.join("\n")}`;
+  if (op === "critic") return `${banner}\n\n${title} — Critique and score\n\nTotal: ${sample.critic.score} / 100\n\n${sample.critic.rows.map(([name, score, note]) => `• ${name}  ${score}  ${note}`).join("\n")}\n\nSuggestions\n${sample.critic.advice.map((a, i) => `${i + 1}. ${a}`).join("\n")}`;
+  if (op === "rewrite") return `${banner}\n\n${title} (Rewritten)\n\n${renderSong(sample, sampleSections(sample, true), false)}\n\nPrepared rewrite: the chorus and bridge are revised.`;
+  if (op === "hooks") return `${banner}\n\n${title} — 5 Chorus Hooks\n\n${sample.hooks.map((h, i) => `${i + 1}. ${h}`).join("\n")}`;
+  if (op === "compare") {
+    if (/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(`${form.a?.content || ""}${form.b?.content || ""}`)) {
+      return `${banner}\n\nA/B comparison requires two English versions. Select two English versions to compare.`;
+    }
+    const lines = (v) => String(v || "").split("\n").map((l) => l.trim()).filter((l) => l && l !== banner);
+    const a = lines(form.a?.content), b = lines(form.b?.content);
+    const only = (x, y) => [...new Set(x.filter((l) => !y.includes(l)))];
+    const format = (arr) => arr.length ? arr.map((l) => `  ${l}`).join("\n") : "  (None)";
+    return `${banner}\n\nA/B comparison (prepared demo, line by line)\n\nA: ${a.length} lines\nB: ${b.length} lines\n\nOnly in A\n${format(only(a, b))}\n\nOnly in B\n${format(only(b, a))}`;
+  }
+  return null;
 }
 
 function replayOutput(op, form, currentOutput, counter) {
   const current = identifySample(currentOutput);
-  const sample = current || findSample(form.song_topic, counter);
+  const versionSample = op === "compare" ? identifySample(form.b?.content) || identifySample(form.a?.content) : null;
+  const language = op === "compare" ? (versionSample?.id.startsWith("en-") ? "English" : "中文") : inputLanguage(form);
+  const sample = (current && current.id.startsWith("en-") === (language === "English") && (language === "中文" || (op !== "generate" && op !== "quick")) ? current : null) ||
+    (language === "English" ? findEnglishSample(form, counter) : findSample(form.song_topic, counter));
+  if (language === "English") return englishReplay(op, form, sample);
 
   if (op === "generate" || op === "quick") {
     if (op === "quick") {

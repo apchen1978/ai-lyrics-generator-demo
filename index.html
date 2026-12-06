@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Lyrics Generator · 示範</title>
-    <meta name="description" content="AI 歌詞生成示範：四首預先寫好的示範歌，可看完整的生成、批評、評分、重寫與 Chorus Hook 流程。" />
+    <meta name="description" content="AI 歌詞生成示範：中英文預先寫好的示範歌，可看完整的生成、批評、評分、重寫與 Chorus Hook 流程。" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -27,7 +27,7 @@
         <div class="left">
           <span class="eyebrow">V3 Workflow · Prepared Demo</span>
           <h1>把一個想法，<br />寫成一首歌<span class="soft">。</span></h1>
-          <p class="lede">主題、情緒、曲風 — 看一首歌如何被寫出來、批評、評分、再重寫。這裡是四首預先寫好的示範：海邊、愛情、旅行與福音。</p>
+          <p class="lede">主題、情緒、曲風 — 看一首歌如何被寫出來、批評、評分、再重寫。這裡有中文與英文的預先寫好示範歌，主題包括海邊、愛情、旅行與福音。</p>
         </div>
         <div class="flow" aria-label="V3 工作流步驟">
           <span class="step"><i>1</i> 生成</span><span class="arr">→</span>
@@ -53,6 +53,7 @@
                   <option value="中文">中文</option>
                   <option value="English">English</option>
                 </select>
+                <small id="languageHint" aria-live="polite"></small>
               </div>
               <div class="field full"><label for="reference_style">參考風格（可留空）</label><input id="reference_style" placeholder="例：warm vocal tone" maxlength="200" /></div>
             </div>
@@ -158,11 +159,12 @@
       </main>
 
       <footer>
-        <div><span class="tag">Prepared Demo</span> 四首示範歌詞由 AI 人機協作寫成，預先寫好、不是即時生成，僅供展示，不構成商業承諾。</div>
+        <div><span class="tag">Prepared Demo</span> 中英文示範歌詞由 AI 人機協作寫成，預先寫好、不是即時生成，僅供展示，不構成商業承諾。</div>
         <div>示範內容 · 預先寫好，非即時生成 · 不收集個人資料</div>
       </footer>
     </div>
 
+    <script src="english-samples.js"></script>
     <script src="samples.js"></script>
     <script src="app.js"></script>
   </body>

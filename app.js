@@ -28,7 +28,7 @@ function setBusy(busy, label) {
   $("statusLine").className = "status-line";
 }
 
-function renderMode(mode) {
+function renderMode(mode, language) {
   const dot = $("statusDot");
   const text = $("modeText");
   if (mode === "deepseek") {
@@ -36,7 +36,7 @@ function renderMode(mode) {
     text.textContent = "DeepSeek AI";
   } else if (mode === "replay") {
     dot.className = "dot warn";
-    text.textContent = "示範回放（預先寫好）";
+    text.textContent = language === "English" ? "Prepared demo" : "示範回放（預先寫好）";
   } else if (mode === "offline-fallback") {
     dot.className = "dot warn";
     text.textContent = "離線模板（備援）";
@@ -58,14 +58,23 @@ function appendOutput(text) {
 
 /* Every output is a prepared demo song, labelled as such (see samples.js). */
 function replay(op, payload) {
+  if (op !== "compare") {
+    const language = inputLanguage(payload);
+    if ($("language").value !== language) {
+      $("language").value = language;
+      $("languageHint").textContent = language === "English" ? "Language switched to English to match your input." : "已依輸入切換為中文。";
+    }
+    payload.language = language;
+  }
   const out = replayOutput(op, payload, $("output").textContent, state.replays);
   if (!out) return false;
   if (op === "generate" || op === "quick") state.replays += 1;
-  renderMode("replay");
+  const english = out.startsWith("[Prepared demo · not live generation]");
+  renderMode("replay", english ? "English" : "中文");
   appendOutput(out);
   if (op === "compare") $("compareReport").textContent = out;
   const line = $("statusLine");
-  line.textContent = "這是預先寫好的示範內容，不是即時生成。";
+  line.textContent = english ? "This is a prepared demo song, not live generation." : "這是預先寫好的示範內容，不是即時生成。";
   line.className = "status-line";
   return true;
 }
@@ -140,5 +149,6 @@ $("btnSave").addEventListener("click", saveVersion);
 $("btnLoad").addEventListener("click", loadVersion);
 $("btnCompare").addEventListener("click", compareVersions);
 $("btnExport").addEventListener("click", exportTxt);
+$("language").addEventListener("change", () => { $("languageHint").textContent = ""; });
 
 renderMode("replay");
