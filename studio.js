@@ -39,8 +39,9 @@ function classicSong(song, index) {
     art: classicCovers[index % classicCovers.length], keywords: song.keywords
   };
 }
+featured.unshift(firstDream);
 const catalog = [...featured, ...[...SAMPLES, ...ENGLISH_SAMPLES].map(classicSong)];
-const fields = ["主歌", "預副歌", "副歌", "第二段", "橋段", "尾副歌"];
+const fields = ["主歌", "預副歌", "副歌", "第二段", "橋段", "尾副歌", "尾聲"];
 const storageKey = "lyrics-studio-v2";
 let current = catalog[0];
 let previous;
@@ -117,6 +118,7 @@ function selectSong(song) {
   byId("theme").textContent = song.theme;
   byId("title").textContent = song.title;
   byId("subtitle").textContent = song.subtitle;
+  byId("fullLyrics").hidden = song !== firstDream;
   byId("takes").replaceChildren();
   for (const section of song.sections) {
     const group = element("section");
@@ -260,12 +262,17 @@ byId("copy").onclick = async () => {
     notify("已複製詞稿");
   } catch { notify("無法使用剪貼簿，可匯出 TXT"); }
 };
-byId("download").onclick = () => {
+function downloadLyrics(name, text) {
   const link = element("a");
-  link.download = (session.draft.name || "lyrics") + ".txt";
-  link.href = URL.createObjectURL(new Blob(["\uFEFF", exportText()], {type: "text/plain;charset=utf-8"}));
+  link.download = name + ".txt";
+  link.href = URL.createObjectURL(new Blob(["\uFEFF", text], {type: "text/plain;charset=utf-8"}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+byId("download").onclick = () => downloadLyrics(session.draft.name || "lyrics", exportText());
+byId("fullLyrics").onclick = () => {
+  const blocks = firstDream.sections.map(({label, options}) => "[" + label + "]\n" + options[0][1].join("\n"));
+  downloadLyrics(firstDream.title, [firstDream.title, firstDream.subtitle, firstDream.theme, ...blocks].join("\n\n"));
 };
 byId("search").oninput = library;
 byId("random").onclick = () => {
