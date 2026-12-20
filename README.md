@@ -1,4 +1,8 @@
-# Lyrics Generator 2.0
+# Lyrics Generator 3.0
+
+Serve this folder over localhost. Select a line, preview a take, then accept or undo. The featured chorus includes three prewritten alternatives for line 2. The working sheet is temporary. Add a section to the draft to keep it in the existing local library. Draft imports are copies and adding them back appends a section. The lock applies to changes in the working sheet only.
+
+External chat mode copies a section prompt and accepts three plain-text rows in the form direction | lyric | reason. Gemini mode sends the previewed prompt directly to Google's generateContent endpoint with a user-supplied model ID and key on confirmation. No key is bundled or stored by the app. Use a disposable restricted key for local testing only. Do not ship a shared browser key. The service may charge for use. The music brief copies text only.
 
 The featured song 《最初的那個夢》 has a dedicated illustration and a complete seven-section lyric download, independent of the editable draft.
 

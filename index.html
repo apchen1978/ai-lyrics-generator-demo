@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lyrics Generator 2.0 · 歌詞創作工作室</title>
+  <title>Lyrics Generator 3.0 · 歌詞創作工作室</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="room.css">
 </head>
 <body>
   <header>
     <div class="wrap bar">
-      <a href="./" class="brand"><i aria-hidden="true"></i>Lyrics Generator <small>2.0</small></a>
-      <nav><a href="classic.html">評詞與改寫</a><a href="https://paulstradecraft.com/?lang=zh#gaming-world">回作品集 ↗</a></nav>
+      <a href="./" class="brand"><i aria-hidden="true"></i>Lyrics Generator <small>3.0</small></a>
+      <nav><a href="#library">歌詞庫</a><a href="#draft">我的詞稿</a><a href="classic.html">經典版</a><a href="https://paulstradecraft.com/?lang=zh#gaming-world">回作品集 ↗</a></nav>
     </div>
   </header>
   <main class="wrap">
@@ -22,17 +23,56 @@
     </aside>
     <article>
       <div id="cover">
-        <div class="sleeve"><img id="art" alt=""></div>
         <div class="intro">
-          <small id="theme"></small>
+          <div class="kicker"><i></i> SONGWRITING STUDIO</div>
           <h1 id="title"></h1>
           <div id="subtitle"></div>
+          <small id="theme"></small>
           <div class="tools">
-            <a href="#draft" class="primary">我的詞稿 <span id="lines"></span> ↓</a>
-            <button id="fullLyrics" hidden>下載整首歌詞</button>
-            <button id="random">隨機換歌</button>
+            <a href="#partner" class="primary">✦　一起寫詞</a>
+            <a href="#source">看完整歌詞　↓</a>
           </div>
         </div>
+      </div>
+      <section id="desk">
+        <div class="sheet">
+          <div class="row"><h2>創作手稿</h2><select id="part" aria-label="選擇共創段落"></select></div>
+          <div class="hint">選一句改寫，點鎖頭保留原句。<a href="#partner">AI 共創 ↓</a></div>
+          <div id="paper"></div>
+          <div class="row strip"><button id="restore">↶ 復原</button><button id="pencil">手寫修改</button><button id="keep">加入詞稿 ＋</button></div>
+          <div id="manual" hidden><input id="custom" aria-label="手寫新句" maxlength="160"><button id="write">套用這句</button></div>
+          <div id="history"></div>
+        </div>
+        <div class="partner" id="partner">
+          <div class="row"><h2><em>✦</em> AI 共創</h2><small id="modeLabel"></small></div>
+          <div id="target"></div>
+          <div class="modes"><button data-id="demo">示範</button><button data-id="gem">Gemini</button><button data-id="outside">自帶 AI</button></div>
+          <div id="brief" hidden>
+            <label>從哪個角度看這句？<select id="role"><option>作詞人 · 意象</option><option>製作人 · 副歌記憶點</option><option>歌手 · 斷句與換氣</option><option>編輯 · 故事連貫</option></select></label>
+            <textarea id="intent" rows="2" maxlength="500" aria-label="創作方向" placeholder="寫下故事、必留意象或想改的地方"></textarea>
+            <label>送出前預覽 · 僅此段和創作方向<textarea id="prompt" readonly rows="4"></textarea></label>
+            <div id="gem" hidden>
+              <small>瀏覽器直連 Google，會用到你的 API 額度，可能計費。請勿傳送私密內容。金鑰僅供單次使用。</small>
+              <input id="model" value="gemini-2.5-flash" aria-label="Gemini 模型代號">
+              <input type="password" id="key" placeholder="你的 Gemini API Key" aria-label="Gemini API Key" autocomplete="off">
+              <button class="go" id="send">確認送至 Gemini ↗</button>
+            </div>
+            <div id="outside" hidden>
+              <button id="copyPrompt" class="go">複製共創指令</button>
+              <small>貼到慣用的 AI 聊天室送出，再把回答貼回來。只會讀取文字。</small>
+              <textarea id="answer" rows="3" maxlength="4000" aria-label="貼回 AI 回覆" placeholder="方向｜新歌詞｜理由（共三行）"></textarea>
+              <button id="parse">比較三個版本</button> <button id="sample">試貼範例</button>
+            </div>
+          </div>
+          <div id="status" role="status"></div>
+          <div id="compare" hidden></div>
+          <div id="suggest"></div>
+          <div id="approve" hidden><button id="accept" class="go">採用這句</button> <button id="reject">保留原句</button></div>
+        </div>
+      </section>
+      <div id="source" class="tools">
+        <a href="#draft" class="primary">我的詞稿 <span id="lines"></span> ↓</a>
+        <button id="fullLyrics" hidden>下載整首歌詞</button><button id="random">隨機換歌</button>
       </div>
       <div id="mobileSongs"></div>
       <div class="row heading">
@@ -42,19 +82,21 @@
       <div id="takes"></div>
       <section id="draft">
         <div class="row"><h2>我的詞稿</h2><a href="#cover">回到選詞 ↑</a></div>
+        <button id="fromDraft">帶一段到共創區 ↑</button>
         <input id="name" aria-label="自訂歌名" placeholder="替你的歌取個名字">
         <div id="editors"></div>
         <div class="tools">
           <button id="save" class="primary">收藏版本</button>
           <button id="copy">複製全文</button>
           <button id="download">匯出 TXT</button>
+          <button id="production">複製編曲討論稿</button>
           <button id="undo">復原</button>
           <button id="clear">另寫一首</button>
         </div>
         <h3>收藏版本</h3>
         <div id="saved"></div>
       </section>
-      <footer>歌詞為中英文預寫示範，選句與編輯在本機完成。<a href="classic.html">開啟經典版評詞、改寫與 A/B 比較 ↗</a></footer>
+      <footer>詞庫與示範均為預寫。詞稿與收藏存於本機，僅在確認送出時直連 Gemini。<a href="classic.html">開啟經典版評詞、改寫與 A/B 比較 ↗</a></footer>
     </article>
   </main>
   <a id="jump" class="primary" href="#draft" hidden></a>
@@ -62,6 +104,7 @@
   <script src="english-samples.js"></script>
   <script src="samples.js"></script>
   <script src="takes.js?v=standalone1"></script>
-  <script src="studio.js"></script>
+  <script src="studio.js?v=3"></script>
+  <script src="cowrite.js"></script>
 </body>
 </html>
