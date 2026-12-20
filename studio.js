@@ -114,7 +114,7 @@ function library() {
 function selectSong(song) {
   current = song;
   byId("cover").style.setProperty("--image", "url('covers/" + song.art + ".webp')");
-  byId("art").src = "covers/" + song.art + ".webp";
+  byId("cover").classList.toggle("dream", song === firstDream);
   byId("theme").textContent = song.theme;
   byId("title").textContent = song.title;
   byId("subtitle").textContent = song.subtitle;
@@ -144,6 +144,7 @@ function selectSong(song) {
     btn.setAttribute("aria-pressed", String(song === featured[i]));
   }
   markPicked();
+  document.dispatchEvent(new Event("songchange"));
   if (window.scrollY > 80) byId("cover").scrollIntoView();
 }
 
@@ -172,7 +173,7 @@ function updateCount() {
   byId("jump").textContent = "詞稿 · " + count + " 行 ↓";
   markPicked();
   byId("undo").disabled = !previous;
-  for (const id of ["save", "copy", "download"]) byId(id).disabled = !count;
+  for (const id of ["save", "copy", "download","production"]) byId(id).disabled = !count;
   persist();
 }
 
