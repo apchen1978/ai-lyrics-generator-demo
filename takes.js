@@ -1,7 +1,7 @@
 const firstDream = {
   title: "最初的那個夢",
   subtitle: "The Dream That Started It All",
-  theme: "《十二月的依依》第一部 · EP.12",
+  theme: "交響搖滾 · 中英混唱",
   art: "first-dream",
   keywords: ["最初的梦", "交響搖滾", "命運號"],
   sections: [
@@ -62,7 +62,7 @@ const firstDream = {
       "原來走了這麼遠",
       "才走回最初的夢"
     ]]
-  ].map(([label, lines]) => ({label, options: [["小說改編", lines]]}))
+  ].map(([label, lines]) => ({label, options: [["原創歌詞", lines]]}))
 };
 
 // Each take contains a verse, chorus and bridge. Slashes mark line breaks.

@@ -1,6 +1,6 @@
 # Lyrics Generator 2.0
 
-The featured adaptation 《最初的那個夢》 from 《十二月的依依》 has a dedicated illustration and a complete seven-section lyric download, independent of the editable draft.
+The featured song 《最初的那個夢》 has a dedicated illustration and a complete seven-section lyric download, independent of the editable draft.
 
 Open `index.html` for the studio. Twelve original themes each include three takes with a verse, chorus and bridge. Six themes offer Chinese, English and mixed-language takes side by side. Select lines or sections across songs, edit the draft and save versions in browser storage or export UTF-8 text. The library also includes the 14 original demos. Cover art is from Paul's Tradecraft Gallery.
 
