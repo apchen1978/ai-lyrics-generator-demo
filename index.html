@@ -6,12 +6,16 @@
   <title>Lyrics Generator 3.0 · 歌詞創作工作室</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="room.css?v=share1">
 </head>
 <body>
   <header>
     <div class="wrap bar">
       <a href="./" class="brand"><i aria-hidden="true"></i>Lyrics Generator <small>3.0</small></a>
+      <button type="button" id="shareStudio" class="share-studio">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M6 12H4v9h16v-9h-2"/></svg>
+        分享
+      </button>
       <nav><a href="#library">歌詞庫</a><a href="#draft">我的詞稿</a><a href="classic.html">經典版</a><a href="https://paulstradecraft.com/?lang=zh#gaming-world">回作品集 ↗</a></nav>
     </div>
   </header>
@@ -101,10 +105,19 @@
   </main>
   <a id="jump" class="primary" href="#draft" hidden></a>
   <div id="toast" role="status"></div>
+  <dialog id="shareLinkDialog" aria-labelledby="shareLinkTitle">
+    <form method="dialog">
+      <h2 id="shareLinkTitle">分享作品連結</h2>
+      <p>請複製下方網址，再貼給朋友。</p>
+      <input id="shareLinkUrl" aria-labelledby="shareLinkTitle" type="url" readonly>
+      <button type="submit">關閉</button>
+    </form>
+  </dialog>
   <script src="english-samples.js"></script>
   <script src="samples.js"></script>
   <script src="takes.js?v=standalone1"></script>
   <script src="studio.js?v=3"></script>
   <script src="cowrite.js"></script>
+  <script src="share.js"></script>
 </body>
 </html>

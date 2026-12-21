@@ -108,3 +108,17 @@ select{cursor:pointer;font:inherit;color:var(--gold);border:1px solid #534637;bo
   #draft{scroll-margin:8px}#jump{bottom:10px}
 }
 @media(max-width:370px){nav a:first-child{display:none}.pick{font-size:15px}.strip button,#keep{padding:7px}.idea strong{font-size:16px}}
+
+/* Share the studio without crowding the mobile navigation. */
+.bar .brand{margin-inline-end:auto}
+.share-studio{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;flex:none;padding:8px 11px;color:var(--gold);border-color:#725438;font-size:14px;white-space:nowrap}
+.share-studio:hover{background:#392e25}
+#shareLinkDialog{width:min(440px,calc(100% - 32px));margin:auto;padding:20px;border:1px solid #725438;border-radius:14px;background:var(--panel);color:inherit}
+#shareLinkDialog::backdrop{background:#090e17c9}
+#shareLinkDialog p{color:var(--faint)}
+#shareLinkDialog button{margin-top:14px}
+@media(max-width:520px){
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;gap:2px 8px;padding:7px 0 6px}
+  .bar nav{grid-column:1/-1;justify-content:flex-end}
+  .bar nav a{display:inline-flex;align-items:center;min-height:36px}
+}
