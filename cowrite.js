@@ -2,16 +2,34 @@
 (() => {
   const $ = byId;
   const example = firstDream.sections.find(s => s.label === "副歌").options[0][1];
-  const takes = [
-    ["電影感", "那座摩天輪　還在等我們嗎", "把主歌的遊樂場帶回副歌，讓兩句問話互相呼應。"],
-    ["青春感", "我們追著風　跑丟了鞋啊", "用一雙跑丟的鞋，寫出當年有多無畏。"],
-    ["留白感", "那一扇窗　還留著半邊晚霞", "讓窗和晚霞替你說出捨不得。"]
+  const trainExample = sessions[0].takes[0][2].split("/");
+  const demos = [
+    {
+      lines: example,
+      takes: [
+        ["電影感", "那座摩天輪　還在等我們嗎", "把主歌的遊樂場帶回副歌，讓兩句問話互相呼應。"],
+        ["青春感", "我們追著風　跑丟了鞋啊", "用一雙跑丟的鞋，寫出當年有多無畏。"],
+        ["留白感", "那一扇窗　還留著半邊晚霞", "讓窗和晚霞替你說出捨不得。"]
+      ]
+    },
+    {
+      lines: trainExample,
+      takes: [
+        ["電影感", "讓水光倒退回昨夜的窗", "把雨變成車窗上的倒影，讓清晨出發更有鏡頭感。"],
+        ["青春感", "讓昨天的雨追不上我啦", "語氣更輕快，把出發寫成甩開煩惱的瞬間。"],
+        ["留白感", "把雨留在上一站", "收短字數留出呼吸，讓「上一站」自己說出告別。"]
+      ]
+    }
   ];
   const work = new WeakMap();
   const sandbox = {label:"副歌",options:[["示範",example]]};
   let sections, sheet, idx, mode = "demo", pending, controller;
   const line = () => sheet.lines[idx];
-  const demo = () => line() === example[1] && sheet.lines[0] === example[0];
+  const findDemo = (lines = sheet.lines) => demos.find(d => lines[0] === d.lines[0]);
+  const demo = () => {
+    const match = findDemo();
+    return match && line() === match.lines[1] ? match : null;
+  };
   const say = msg => { $("status").textContent = msg; };
   const prompt = () => [
     "你是我的" + $("role").value + "。只重寫第 " + (idx+1) + " 行，其他行都是背景，請保留原語言、語氣與大致字長。不要引用現成歌曲。",
@@ -91,9 +109,10 @@
     say("");
     if(locked) return say("這一句已鎖定。請先解鎖，或換一句試試。");
     if(mode==="demo") {
-      if(demo()){
+      const currentDemo = demo();
+      if(currentDemo){
         say("選一版，放回副歌試讀");
-        options(takes,"示範");
+        options(currentDemo.takes,"示範");
       }else{
         say("可手寫修改，或選 Gemini、自帶 AI 改寫這一句。");
         $("suggest").append(button("另開《最初的那個夢》示範",()=>{
@@ -110,12 +129,12 @@
     const sec = sections.find(s => s.label===label);
     if(!work.has(sec)||fresh){
       const lines = sec.options[0][1].slice();
-      work.set(sec,{label,lines,locks:new Set(lines[0]===example[0]?[0]:[]),changes:[]});
+      work.set(sec,{label,lines,locks:new Set(findDemo(lines)?[0]:[]),changes:[]});
     }
     sheet = work.get(sec);
     $("history").title="本次手稿的最近三次改動";
     $("part").value = label;
-    idx = sheet.lines.length>1 && sheet.lines[0]===example[0] ? 1 : 0;
+    idx = sheet.lines.length>1 && findDemo() ? 1 : 0;
     if(mode!=="gem") mode=demo()?"demo":"outside";
     reset();
   }
@@ -195,7 +214,7 @@
     options(rows,source);
   }
   $("parse").onclick=()=>parse($("answer").value,"貼回");
-  $("sample").onclick=()=>{$("answer").value=takes.map(r=>r.join("｜")).join("\n");parse($("answer").value,"預寫範例")};
+  $("sample").onclick=()=>{const d=demo();if(!d)return;$("answer").value=d.takes.map(r=>r.join("｜")).join("\n");parse($("answer").value,"預寫範例")};
   $("answer").oninput=()=>{pending=null;paper();$("suggest").replaceChildren();say("")};
   $("send").onclick=async()=>{
     const key=$("key").value.trim(),model=$("model").value.trim();
