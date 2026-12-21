@@ -2,8 +2,8 @@
 
 const byId = id => document.getElementById(id);
 const covers = [
-  "roomverse-roomtv-room04-window-lamp",
   "sleeve-first-train",
+  "roomverse-roomtv-room04-window-lamp",
   "roomverse-shanghai-after-rain",
   "room02-blue-hour",
   "sleeve-golden-tide",
