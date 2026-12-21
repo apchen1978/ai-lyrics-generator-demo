@@ -55,7 +55,12 @@ function classicSong(song, index) {
   };
 }
 featured.unshift(firstDream);
-const catalog = [...featured, ...[...SAMPLES, ...ENGLISH_SAMPLES].map(classicSong)];
+const classics = [...SAMPLES, ...ENGLISH_SAMPLES].map(classicSong);
+const promotedTitles = ["Blue Light at Three", "Porch Light on the Line"];
+const promoted = promotedTitles.map(title => classics.find(song => song.title === title)).filter(Boolean);
+const remainingClassics = classics.filter(song => !promotedTitles.includes(song.title));
+featured.splice(2, 0, ...promoted);
+const catalog = [...featured, ...remainingClassics];
 const fields = ["主歌", "預副歌", "副歌", "第二段", "橋段", "尾副歌", "尾聲"];
 const storageKey = "lyrics-studio-v2";
 let current = catalog[0];
