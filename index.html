@@ -7,11 +7,14 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="room.css?v=share1">
+  <link rel="stylesheet" href="ai-guide.css">
+  <script type="module" src="ai-entry.js"></script>
 </head>
 <body>
   <header>
     <div class="wrap bar">
       <a href="./" class="brand"><i aria-hidden="true"></i>Lyrics Generator <small>3.0</small></a>
+      <button class="ai-entry ai-night" type="button" aria-haspopup="dialog">用自己的 AI</button>
       <button type="button" id="shareStudio" class="share-studio">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M6 12H4v9h16v-9h-2"/></svg>
         分享
@@ -50,7 +53,7 @@
         <div class="partner" id="partner">
           <div class="row"><h2><em>✦</em> AI 共創</h2><small id="modeLabel"></small></div>
           <div id="target"></div>
-          <div class="modes"><button data-id="demo">示範</button><button data-id="gem">Gemini</button><button data-id="outside">自帶 AI</button></div>
+          <div class="modes"><button data-id="demo">示範</button><button data-id="outside">複製貼回</button><button data-id="gem">Gemini</button></div>
           <div id="brief" hidden>
             <label>從哪個角度看這句？<select id="role"><option>作詞人 · 意象</option><option>製作人 · 副歌記憶點</option><option>歌手 · 斷句與換氣</option><option>編輯 · 故事連貫</option></select></label>
             <textarea id="intent" rows="2" maxlength="500" aria-label="創作方向" placeholder="寫下故事、必留意象或想改的地方"></textarea>
