@@ -17,7 +17,22 @@ const covers = [
   "roomverse-bay-morning",
   "roomverse-taipei-afternoon"
 ];
-const classicCovers = covers.slice(6);
+const classicCovers = [
+  "classic-salty-afternoon",
+  "roomverse-taipei-afternoon",
+  "classic-solo-seat",
+  "dusk-studio",
+  "classic-blue-310",
+  "classic-platform-goodbye",
+  "classic-alley-kitchen",
+  "classic-chalk-summer",
+  "roomverse-bay-morning",
+  "classic-half-step",
+  "classic-night-window",
+  "classic-three-am-city",
+  "classic-porch-light",
+  "classic-ink-signatures"
+];
 const featured = sessions.map(({title, subtitle, theme, takes}, index) => ({
   title, subtitle, theme, art: covers[index],
   sections: ["主歌", "副歌", "橋段"].map((label, i) => ({
